@@ -39,6 +39,7 @@ export class InicioComponent {
   constructor(private carritoService: CarritoService) {}
 
   // Método para agregar un auto al carrito
+<<<<<<< HEAD
  agregarAlCarrito(auto: any) {
   // Llamamos al servicio para agregar el producto al carrito
   this.carritoService.agregarAlCarrito(auto).subscribe({
@@ -63,6 +64,15 @@ export class InicioComponent {
   });
 }
 
+=======
+  agregarAlCarrito(auto: any) {
+    this.carritoService.agregarProducto(auto);
+    this.mensaje = `${auto.nombre} agregado al carrito`;
+
+    // Borra el mensaje después de 2 segundos
+    setTimeout(() => this.mensaje = '', 2000);
+  }
+>>>>>>> 20e5964c6a63af4072561e96bb7b3eaf38bf8b6a
 }
 
 

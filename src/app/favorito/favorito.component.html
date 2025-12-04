@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div class="favoritos-container">
   <h2>⭐ Tus Favoritos</h2>
 
@@ -19,12 +20,36 @@
           <input type="number" [(ngModel)]="f.cantidad" min="1">
           <button class="btn-comprar" (click)="eliminarProducto(f.id)">Eliminar</button>
         </div>
+=======
+<div *ngIf="favorito.length > 0; else noItems">
+  <h2>Tu Lista de Favoritos</h2>
+
+  <div class="card-container">
+    <div class="card" *ngFor="let producto of favorito">
+      <div class="card-body">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+        <p class="card-text">{{ producto.precio }} Soles peruanos</p>
+        <button class="btn-comprar" (click)="comprarProducto(producto)">Comprar</button>
+>>>>>>> 20e5964c6a63af4072561e96bb7b3eaf38bf8b6a
       </div>
     </div>
   </div>
 
+<<<<<<< HEAD
   <div class="actions" *ngIf="favorito.length > 0">
     <button class="btn-secundario" (click)="vaciarFavorito()">Vaciar favoritos</button>
     <button class="btn-secundario" (click)="irAInicio()">Seguir comprando</button>
   </div>
 </div>
+=======
+  <div class="actions">
+    <button class="btn-secundario" (click)="vaciarFavorito()">Vaciar favoritos</button>
+    <button class="btn-secundario" (click)="irAInicio()">Ir a Inicio</button>
+  </div>
+</div>
+
+<ng-template #noItems>
+  <p>No tienes productos en tu lista de favoritos.</p>
+  <button class="btn-secundario" (click)="irAInicio()">Ir a Inicio</button>
+</ng-template>
+>>>>>>> 20e5964c6a63af4072561e96bb7b3eaf38bf8b6a
